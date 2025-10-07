@@ -1,0 +1,44 @@
+package academico;
+
+public class Matricula {
+    private Aluno aluno;
+    private Disciplina disciplina;
+    private double nota;
+    private Frequencia frequencia;
+    private SituacaoAluno situacao;
+
+    public Matricula(Aluno aluno, Disciplina disciplina) {
+        this.aluno = aluno;
+        this.disciplina = disciplina;
+        this.nota = 0.0;
+        this.situacao = SituacaoAluno.CURSANDO;
+    }
+
+    public void registrarFrequencia(Professor professor, int presencas, int totalAulas) {
+        this.frequencia = new Frequencia(professor, presencas, totalAulas);
+        atualizarSituacao();
+    }
+
+    public void registrarNota(double nota, Professor professor) {
+        this.nota = nota;
+        atualizarSituacao();
+    }
+
+    private void atualizarSituacao() {
+        if (frequencia != null && frequencia.getPercentualPresenca() < 75) {
+            situacao = SituacaoAluno.REPROVADO_POR_FALTA;
+        } else if (nota >= 6.0) {
+            situacao = SituacaoAluno.APROVADO;
+        } else if (nota < 6.0 && nota > 0) {
+            situacao = SituacaoAluno.REPROVADO;
+        }
+    }
+
+    public SituacaoAluno getSituacao() {
+        return situacao;
+    }
+
+    public Disciplina getDisciplina() {
+        return disciplina;
+    }
+}

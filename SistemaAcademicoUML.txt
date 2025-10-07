@@ -1,0 +1,48 @@
+@startuml
+
+class Curso {
+    String nome
+}
+
+class Fase {
+    int numero
+}
+
+class Aluno {
+    String nome
+    int matricula
+    
+}
+
+class Disciplina {
+    String nome
+    int codigo
+    String status
+    String pre_requisito
+    boolean conclusao 
+}
+
+class Professor {
+  String nome
+}
+
+class Frequencia {
+   double frequencia
+}
+
+class Avaliacoes {
+   double notas
+}
+
+
+Aluno --> Curso
+Curso --> Fase
+Fase --> Disciplina
+Disciplina --> Professor : Lecionada por (1..4)
+Disciplina --> Frequencia
+Professor --> Frequencia
+Disciplina --> Avaliacoes
+Professor --> Avaliacoes
+
+
+@enduml

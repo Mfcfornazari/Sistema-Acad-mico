@@ -1,0 +1,31 @@
+package academico;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Curso {
+    private String nome;
+    private List<Fase> fases;
+
+    public Curso(String nome) {
+        this.nome = nome;
+        this.fases = new ArrayList<>();
+    }
+
+    public void adicionarFase(Fase f) {
+        fases.add(f);
+    }
+
+    public List<Fase> getFases() {
+        return fases;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    @Override
+    public String toString() {
+        return "Curso: " + nome;
+    }
+}

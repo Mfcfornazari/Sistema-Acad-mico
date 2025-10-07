@@ -1,0 +1,21 @@
+package academico;
+
+public class Frequencia {
+    private Professor professorResponsavel;
+    private int presencas;
+    private int totalAulas;
+
+    public Frequencia(Professor professorResponsavel, int presencas, int totalAulas) {
+        this.professorResponsavel = professorResponsavel;
+        this.presencas = presencas;
+        this.totalAulas = totalAulas;
+    }
+
+    public double getPercentualPresenca() {
+        return (presencas / (double) totalAulas) * 100;
+    }
+
+    public Professor getProfessorResponsavel() {
+        return professorResponsavel;
+    }
+}

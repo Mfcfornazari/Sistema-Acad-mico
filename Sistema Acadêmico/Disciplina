@@ -1,0 +1,47 @@
+package academico;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Disciplina {
+    private String nome;
+    private String codigo;
+    private List<Professor> professores;
+    private boolean ofertada;
+
+    public Disciplina(String nome, String codigo) {
+        this.nome = nome;
+        this.codigo = codigo;
+        this.professores = new ArrayList<>();
+        this.ofertada = false;
+    }
+
+    public void adicionarProfessor(Professor p) {
+        if (professores.size() < 4) {
+            professores.add(p);
+        } else {
+            System.out.println("Máximo de 4 professores por disciplina atingido!");
+        }
+    }
+
+    public void ofertar() {
+        ofertada = true;
+    }
+
+    public boolean isOfertada() {
+        return ofertada;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public List<Professor> getProfessores() {
+        return professores;
+    }
+
+    @Override
+    public String toString() {
+        return nome + " - " + codigo;
+    }
+}

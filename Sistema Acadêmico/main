@@ -1,0 +1,49 @@
+package academico;
+
+public class Main {
+    public static void main(String[] args) {
+      
+        Curso curso = new Curso("Ciência da Computação");
+        Fase fase1 = new Fase(1);
+        Fase fase2 = new Fase(2);
+
+      
+        Disciplina poo = new Disciplina("Programação Orientada a Objetos", "POO101");
+        Disciplina bd = new Disciplina("Banco de Dados", "BD102");
+
+    
+        Professor profJoao = new Professor("João Silva", "11111111111");
+        Professor profAna = new Professor("Ana Souza", "22222222222");
+
+       
+        poo.adicionarProfessor(profJoao);
+        poo.adicionarProfessor(profAna);
+        bd.adicionarProfessor(profAna);
+
+       
+        fase1.adicionarDisciplina(poo);
+        fase2.adicionarDisciplina(bd);
+        curso.adicionarFase(fase1);
+        curso.adicionarFase(fase2);
+
+      
+        Aluno aluno = new Aluno("Maria Fornazari", "20251006", curso);
+
+       
+        aluno.matricularDisciplina(poo);
+        aluno.matricularDisciplina(bd);
+
+        
+        aluno.getMatriculas().get(0).registrarFrequencia(profJoao, 30, 40);
+        aluno.getMatriculas().get(0).registrarNota(8.0, profJoao);
+
+        aluno.getMatriculas().get(1).registrarFrequencia(profAna, 20, 40);
+        aluno.getMatriculas().get(1).registrarNota(5.5, profAna);
+
+        
+        System.out.println("\n=== Situação do Aluno ===");
+        for (Matricula m : aluno.getMatriculas()) {
+            System.out.println(m.getDisciplina().getNome() + ": " + m.getSituacao());
+        }
+    }
+}

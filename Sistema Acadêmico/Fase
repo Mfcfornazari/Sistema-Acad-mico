@@ -1,0 +1,26 @@
+package academico;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Fase {
+    private int numero;
+    private List<Disciplina> disciplinas;
+
+    public Fase(int numero) {
+        this.numero = numero;
+        this.disciplinas = new ArrayList<>();
+    }
+
+    public void adicionarDisciplina(Disciplina d) {
+        disciplinas.add(d);
+    }
+
+    public List<Disciplina> getDisciplinas() {
+        return disciplinas;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+}
